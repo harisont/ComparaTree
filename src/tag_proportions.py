@@ -37,9 +37,9 @@ def export_tag_proportions(first_list, second_list, cc: ComparisonConfig, mode, 
         raise Exception("Error, mode should be either 'deprel' or 'upos'")
 
     if mode == "deprel":
-        mode_full = "Dependency relation"
+        mode_full = mode.upper()
     else:
-        mode_full = "Part-of-speech tag"
+        mode_full = mode.upper()
 
     print(f"Exporting {mode} proportions")
     with open(f"{output_dir}/{mode}_proportions.tsv", "w", encoding="utf-8") as wf:
