@@ -132,7 +132,6 @@ def export_tag_proportions(first_list, second_list, cc: ComparisonConfig, mode, 
     y_label = "Delež" if slovenian_results else "Proportion"
     legend_label = "Korpus" if slovenian_results else "Dataset"
 
-    plt.title(f'{mode_full} Proportion Comparison')
     plt.ylabel(y_label)
     plt.xlabel(mode_full)
     plt.xticks(rotation=45)
