@@ -122,12 +122,12 @@ def export_tag_proportions(first_list, second_list, cc: ComparisonConfig, mode, 
     if slovenian_results:
         barplot.yaxis.set_major_formatter(FuncFormatter(lambda y, _: f"{y:.2f}".replace(".", ",")))
     
-    hatches = ["..", "//"]
+    #hatches = ["..", "//"]
     num_x_groups = len(sorted_tags)
 
     for i, bar in enumerate(barplot.patches):
         hue_idx = i // num_x_groups
-        bar.set_hatch(hatches[hue_idx % len(hatches)])
+        #bar.set_hatch(hatches[hue_idx % len(hatches)])
 
     # Add labels and title  
     y_label = "Delež" if slovenian_results else "Proportion"
@@ -138,8 +138,8 @@ def export_tag_proportions(first_list, second_list, cc: ComparisonConfig, mode, 
     plt.xticks(rotation=45 if mode == "upos" else 60)
     plt.legend(title=legend_label, loc='upper right')
 
-    for i, legend_patch in enumerate(barplot.legend_.legend_handles):
-        legend_patch.set_hatch(hatches[i % len(hatches)])
+    #for i, legend_patch in enumerate(barplot.legend_.legend_handles):
+    #    legend_patch.set_hatch(hatches[i % len(hatches)])
 
     # Add significance test labels
     significance_text = ""
