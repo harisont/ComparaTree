@@ -150,8 +150,6 @@ def export_tag_proportions(first_list, second_list, cc: ComparisonConfig, mode, 
         for i, tag in enumerate(sorted_tags):
             p = difference_df.loc[difference_df[mode] == tag, 'p_value'].values[0]
             y = max_heights[tag]
-
-            plt.text(i, y + 0.01, p_to_star(p), ha='center', va='bottom', fontsize=9)
         
         significance_text = " The stars above the bars represent whether the difference between the two datasets is statistically significant, " \
                             "where * indicates p < 0.05, ** indicates p < 0.01, and *** indicates p < 0.001."
@@ -165,8 +163,6 @@ def export_tag_proportions(first_list, second_list, cc: ComparisonConfig, mode, 
         for i, tag in enumerate(sorted_tags):
             d = difference_df.loc[difference_df[mode] == tag, 'Difference'].values[0]
             y = max_heights[tag]
-
-            plt.text(i, y + 0.02, f"dp = {d:.3f}", ha='center', va='bottom', fontsize=9)
         
         effect_text = " The 'dp' value above the bars indicates the difference in proportion between the two datasets for each tag."
 
