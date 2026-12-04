@@ -115,7 +115,8 @@ def export_tag_proportions(first_list, second_list, cc: ComparisonConfig, mode, 
     logging.getLogger('PIL').setLevel(logging.WARNING)
 
     fig = plt.figure(figsize=(12, 6))
-    barplot = sns.barplot(x=mode, y='Proportion', hue='Dataset', data=barchart_df, palette='cubehelix',
+    pal = sns.color_palette(palette="gray", n_colors=2, desat=0)
+    barplot = sns.barplot(x=mode, y='Proportion', hue='Dataset', data=barchart_df, palette=pal,
                 edgecolor="0.2", order=sorted_tags)
     
     if slovenian_results:
