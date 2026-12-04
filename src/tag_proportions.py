@@ -253,7 +253,7 @@ def draw_residuals_scatterplot(first_counts, second_counts, mode, cc:ComparisonC
     plt.tight_layout()
     plt.savefig(f"{output_dir}/{mode}_residuals_scatter.svg", format="svg")
 
-    sns.set_theme(style="white")
+    sns.set_theme(style="whitegrid")
 
 
 # Function to calculate chisquare residuals and draw them for a single corpus
@@ -341,7 +341,7 @@ def draw_residuals_dotplot(first_counts, second_counts, mode, cc:ComparisonConfi
 
     plt.savefig(f"{output_dir}/{mode}_residuals_dotplot.svg", format="svg")
 
-    sns.set_theme(style="white")
+    sns.set_theme(style="whitegrid")
 
 
 # Function to calculate chisquared test residuals and draw a barchart for the positive labels for each corpus
