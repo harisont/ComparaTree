@@ -157,9 +157,6 @@ def draw_stripplot(first_dict, second_dict, output_dir, n_list, rc: ResultContai
     fig.suptitle("N-gram Frequency per Million Comparison")
     plt.tight_layout()
     fig.subplots_adjust(bottom=0.2)
-    caption = (r"$\bf{Figure\ 4:}$" + f"Stripplot showing the frequencies per million for all n-grams and for "
-               f"different values of n.")
-    fig.text(0, 0.01, caption, wrap=True, fontsize=10)
 
     plt.savefig(f"{output_dir}/ngram_stripplot.png")
 
@@ -220,9 +217,5 @@ def draw_rankfreq(first_dict, second_dict, output_dir, n, rc: ResultContainer):
     plt.suptitle(f"{n}-gram Rank-Frequency Distribution")
     plt.tight_layout()
     fig.subplots_adjust(bottom=0.2)
-    caption = (r"$\bf{Figure\ 5:}$" + f"Line plot showing the rank-frequency distribution for {n}-grams in both "
-               f"treebanks. The horizontal axis shows the ranks for the top 1000 most frequent {n}-grams in ascending "
-               f"order, while the vertical axis shows the frequency of the {n}-gram for that corresponding rank.")
-    fig.text(0, 0.01, caption, wrap=True, fontsize=10)
 
     plt.savefig(f"{output_dir}/{n}-gram_rank-frequency.png")

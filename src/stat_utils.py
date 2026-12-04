@@ -123,10 +123,6 @@ def draw_rankfreq(values, output_file, mode, rc: ResultContainer):
     plt.suptitle(f"{mode} Rank-Frequency Distribution")
     plt.tight_layout()
     fig.subplots_adjust(bottom=0.2)
-    caption = (r"$\bf{Figure\ 5:}$" + f"Line plot showing the rank-frequency distribution for {mode}. "
-               f"The horizontal axis shows the ranks, while the vertical axis shows the frequency "
-               f"for that corresponding rank.")
-    fig.text(0, 0.01, caption, wrap=True, fontsize=10)
 
     plt.savefig(output_file)
     plt.close()

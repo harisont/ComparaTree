@@ -200,10 +200,6 @@ def compare_unique_trees(first_trees_file, second_trees_file, output_dir, rc: Re
         plt.tight_layout()
         fig.subplots_adjust(bottom=0.25)
 
-        # Caption and display the plot
-        caption = (r"$\bf{Figure\ 6:}$" + f"Venn diagram comparison of the number of unique syntactic trees present in "
-                   f"each treebank.")
-        fig.text(0, 0.01, caption, wrap=True, fontsize=10)
 
         plt.savefig(f"{output_dir}/tree_venn_diagram.png")
     print("Making syntactic tree list comparisons")

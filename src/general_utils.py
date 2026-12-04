@@ -223,16 +223,8 @@ def plot_histogram(first_data, second_data, measure, cc: ComparisonConfig, rc: R
     if measure == "Segment Length":
         segmentation_mode_wording = "" # Special case
 
-    # set the title and add a caption
-    fig.suptitle(f"{segmentation_mode_wording} {measure} Histogram")
-
     plt.tight_layout()
     fig.subplots_adjust(bottom=0.18)
-    caption = (r"$\bf{Figure:}$" + f"Histogram showing the frequency distribution for the {segmentation_mode_wording.lower()} "
-                f"{measure} in both treebanks. The x axis represents the range of values for the {measure}. "
-                f"The blue bars represent the number of observations for each value "
-                f"of the measure. The red vertical line represents the mean of the {measure}.{significance_text}{effect_size_text}")
-    fig.text(0, 0.01, caption, wrap=True, fontsize=10)
 
     plt.savefig(f"{output_dir}/{measure}_histogram.png")
     plt.savefig(f"{output_dir}/{measure}_histogram.svg")
