@@ -201,7 +201,7 @@ def compare_unique_trees(first_trees_file, second_trees_file, output_dir, rc: Re
         fig.subplots_adjust(bottom=0.25)
 
 
-        plt.savefig(f"{output_dir}/tree_venn_diagram.png")
+        plt.savefig(f"{output_dir}/tree_venn_diagram.svg", format="svg")
     print("Making syntactic tree list comparisons")
 
     first_trees = list()

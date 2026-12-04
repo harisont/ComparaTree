@@ -226,8 +226,8 @@ def plot_histogram(first_data, second_data, measure, cc: ComparisonConfig, rc: R
     plt.tight_layout()
     fig.subplots_adjust(bottom=0.18)
 
-    plt.savefig(f"{output_dir}/{measure}_histogram.png")
-    plt.savefig(f"{output_dir}/{measure}_histogram.svg")
+    plt.savefig(f"{output_dir}/{measure}_histogram.svg", format="svg")
+    plt.savefig(f"{output_dir}/{measure}_histogram.svg", format="svg")
 
     plt.clf()
 
@@ -257,7 +257,7 @@ def draw_violinplot(first_data, second_data, measure, cc:ComparisonConfig, rc:Re
     plt.yticks(fontsize=font_size)
 
     plt.tight_layout()
-    plt.savefig(f"{output_dir}/{measure}_violinplot.png", bbox_inches="tight")
+    plt.savefig(f"{output_dir}/{measure}_violinplot.svg", bbox_inches="tight", format="svg")
 
     plt.clf()
 
@@ -276,7 +276,7 @@ def draw_stripplot(first_data, second_data, measure, output_dir, names):
     plt.figure(figsize=(10, 8))
     sns.stripplot(data=stripplot_df, x="dataset", y="value", jitter=True, alpha=0.6, palette="flare")
     plt.title(f"{measure} Stripplot")
-    plt.savefig(os.path.join(output_dir, f"{measure}_stripplot.png"))
+    plt.savefig(os.path.join(output_dir, f"{measure}_stripplot.svg"), format="svg")
     plt.close()
 
 
@@ -298,7 +298,7 @@ def draw_stripplot_single_dataset(dataset, measures, output_dir, dataset_name):
 
     plt.tight_layout()
     
-    plt.savefig(os.path.join(output_dir, f"{dataset_name}_combined_stripplots.png"))
+    plt.savefig(os.path.join(output_dir, f"{dataset_name}_combined_stripplots.svg"), format="svg")
     plt.close()
 
 
@@ -579,7 +579,7 @@ def write_html_summary(output_dir, rc: ResultContainer):
 
     ngram_plots = ""
     for n in rc.mean_ngd_first.keys():
-        ngram_plots += f'<img style="margin-top: 40pt" src="{n}-Gram Diversity Score_histogram.png"><br>\n'
+        ngram_plots += f'<img style="margin-top: 40pt" src="{n}-Gram Diversity Score_histogram.svg"><br>\n'
 
     html_content = """
     <html>
@@ -598,11 +598,11 @@ def write_html_summary(output_dir, rc: ResultContainer):
         <h2>Visualizations</h2>
         <div>
             <h3>Basic</h3>
-                <img src="Average Sentence Length_histogram.png"><br>
+                <img src="Average Sentence Length_histogram.svg"><br>
         </div>
         <div>
             <h3>Lexical Diversity</h3>
-                <img src="Type-Token Ratio_histogram.png"><br>
+                <img src="Type-Token Ratio_histogram.svg"><br>
         </div>
         <div>
             <h3 style="margin-top: 40pt">N-Gram Diversity</h3>
@@ -610,16 +610,16 @@ def write_html_summary(output_dir, rc: ResultContainer):
         </div>
         <div>
             <h3 style="margin-top: 40pt">UD Label Proportions</h3>
-                <img src="upos_barcharts.png"><br>
-                <img style="margin-top: 40pt" src="deprel_barcharts.png"><br>
+                <img src="upos_barcharts.svg"><br>
+                <img style="margin-top: 40pt" src="deprel_barcharts.svg"><br>
         </div>
         <div>
             <h3 style="margin-top: 40pt">Syntactic Complexity</h3>
-                <img src="Normalized Dependency Distance_histogram.png"><br>
+                <img src="Normalized Dependency Distance_histogram.svg"><br>
         </div>
         <div>
             <h3 style="margin-top: 40pt">Syntactic Diversity</h3>
-                <img src="Tree Diversity Score_histogram.png"><br>
+                <img src="Tree Diversity Score_histogram.svg"><br>
         </div>
     </body>
     </html>

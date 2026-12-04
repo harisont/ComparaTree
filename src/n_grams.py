@@ -158,7 +158,7 @@ def draw_stripplot(first_dict, second_dict, output_dir, n_list, rc: ResultContai
     plt.tight_layout()
     fig.subplots_adjust(bottom=0.2)
 
-    plt.savefig(f"{output_dir}/ngram_stripplot.png")
+    plt.savefig(f"{output_dir}/ngram_stripplot.svg", format="svg")
 
 
 # function for visualizing the n-gram rank-frequency distribution for a specific n
@@ -218,4 +218,4 @@ def draw_rankfreq(first_dict, second_dict, output_dir, n, rc: ResultContainer):
     plt.tight_layout()
     fig.subplots_adjust(bottom=0.2)
 
-    plt.savefig(f"{output_dir}/{n}-gram_rank-frequency.png")
+    plt.savefig(f"{output_dir}/{n}-gram_rank-frequency.svg", format="svg")

@@ -124,7 +124,7 @@ def draw_rankfreq(values, output_file, mode, rc: ResultContainer):
     plt.tight_layout()
     fig.subplots_adjust(bottom=0.2)
 
-    plt.savefig(output_file)
+    plt.savefig(output_file, format="svg")
     plt.close()
 
 
@@ -133,5 +133,5 @@ def export_rankfreq_plots(freqs, seg_id, mode, output_dir, rc: ResultContainer):
     if not os.path.isdir(os.path.join(output_dir, f"{mode}_rankfreq_plots")):
         os.mkdir(os.path.join(output_dir, f"{mode}_rankfreq_plots"))
     
-    draw_rankfreq(freqs, os.path.join(output_dir, f"{mode}_rankfreq_plots", f"seg_{seg_id}_rankfreq_plot.png"), mode, rc)
+    draw_rankfreq(freqs, os.path.join(output_dir, f"{mode}_rankfreq_plots", f"seg_{seg_id}_rankfreq_plot.svg"), mode, rc)
 

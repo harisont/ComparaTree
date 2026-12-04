@@ -168,7 +168,7 @@ def export_tag_proportions(first_list, second_list, cc: ComparisonConfig, mode, 
     plt.tight_layout()
     fig.subplots_adjust(bottom=0.25)
 
-    plt.savefig(f"{output_dir}/{mode}_barcharts.png")
+    plt.savefig(f"{output_dir}/{mode}_barcharts.svg", format="svg")
 
     if chisquare_residuals:
 
@@ -251,7 +251,7 @@ def draw_residuals_scatterplot(first_counts, second_counts, mode, cc:ComparisonC
     p_text = f"{chi2_p:.4e}" if chi2_p < 0.001 else f"{chi2_p:.4f}"
 
     plt.tight_layout()
-    plt.savefig(f"{output_dir}/{mode}_residuals_scatter.png")
+    plt.savefig(f"{output_dir}/{mode}_residuals_scatter.svg", format="svg")
 
     sns.set_theme(style="white")
 
@@ -339,7 +339,7 @@ def draw_residuals_dotplot(first_counts, second_counts, mode, cc:ComparisonConfi
 
     print(f"Chi-squared test for {mode}: p-value = {chi2_p}")
 
-    plt.savefig(f"{output_dir}/{mode}_residuals_dotplot.png")
+    plt.savefig(f"{output_dir}/{mode}_residuals_dotplot.svg", format="svg")
 
     sns.set_theme(style="white")
 
@@ -359,7 +359,7 @@ def draw_residuals_barchart(first_counts, second_counts, mode, cc:ComparisonConf
         plt.xlabel(f"Residual")
 
         plt.tight_layout()
-        plt.savefig(filepath)
+        plt.savefig(filepath, format="svg")
         plt.clf()
 
 
@@ -396,5 +396,5 @@ def draw_residuals_barchart(first_counts, second_counts, mode, cc:ComparisonConf
     corpus2_df = corpus2_df[corpus2_df>0]
 
     # draw the barcharts
-    draw_chart(corpus1_df, mode, chi2_p, f"{output_dir}/{first_name}_{mode}_residuals_barchart.png")
-    draw_chart(corpus2_df, mode, chi2_p, f"{output_dir}/{second_name}_{mode}_residuals_barchart.png")
+    draw_chart(corpus1_df, mode, chi2_p, f"{output_dir}/{first_name}_{mode}_residuals_barchart.svg")
+    draw_chart(corpus2_df, mode, chi2_p, f"{output_dir}/{second_name}_{mode}_residuals_barchart.svg")
