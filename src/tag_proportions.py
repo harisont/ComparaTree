@@ -137,7 +137,7 @@ def export_tag_proportions(first_list, second_list, cc: ComparisonConfig, mode, 
     plt.ylabel(y_label)
     plt.xlabel(mode_full)
     plt.xticks(rotation=45 if mode == "upos" else 70)
-    plt.legend(title=legend_label, loc='upper right')
+    plt.legend(title=legend_label, loc='upper center')
 
     #for i, legend_patch in enumerate(barplot.legend_.legend_handles):
     #    legend_patch.set_hatch(hatches[i % len(hatches)])
