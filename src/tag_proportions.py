@@ -55,13 +55,13 @@ def export_tag_proportions(first_list, second_list, cc: ComparisonConfig, mode, 
         for first_sent in first_list:
             for first_tok in first_sent:
                 total_first_words += 1
-                first_tag_counts[first_tok[mode]] += 1
+                first_tag_counts[first_tok[mode].split(":")[0]] += 1
 
         # get the counts for each tag in the second corpus
         for second_sent in second_list:
             for second_tok in second_sent:
                 total_second_words += 1
-                second_tag_counts[second_tok[mode]] += 1
+                second_tag_counts[second_tok[mode].split(":")[0]] += 1
 
         # write the proportions and calculate the chisquare test for each tag (only tags that appear in both datasets
         # are considered)
