@@ -133,9 +133,10 @@ def export_tag_proportions(first_list, second_list, cc: ComparisonConfig, mode, 
     y_label = "Delež" if slovenian_results else "Proportion"
     legend_label = "Korpus" if slovenian_results else "Dataset"
 
+    plt.tick_params(labelsize=8)
     plt.ylabel(y_label)
     plt.xlabel(mode_full)
-    plt.xticks(rotation=45 if mode == "upos" else 60)
+    plt.xticks(rotation=45 if mode == "upos" else 70)
     plt.legend(title=legend_label, loc='upper right')
 
     #for i, legend_patch in enumerate(barplot.legend_.legend_handles):
